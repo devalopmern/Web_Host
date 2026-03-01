@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Bio-Data Builder</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind for the preview layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .form-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .preview-container {
+            position: sticky;
+            top: 2rem;
+        }
+
+        .section-title-preview {
+            border-left: 4px solid #2563eb;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #1e40af;
+        }
+
+        .skill-tag {
+            background-color: #dbeafe;
+            color: #1e40af;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin: 2px;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; padding: 0; }
+            .container-fluid { width: 100%; max-width: 100%; margin: 0; padding: 0; }
+            .preview-card { box-shadow: none !important; border: none !important; }
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Data Entry Side (Bootstrap Forms) -->
+            <div class="col-lg-5 no-print">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="h3 fw-bold text-primary m-0">Bio-Data Editor</h2>
+                    <button onclick="window.print()" class="btn btn-success">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer-fill me-2" viewBox="0 0 16 16">
+                            <path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2H5zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1z"/>
+                            <path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2V7zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/>
+                        </svg>Print / Save PDF
+                    </button>
+                </div>
+
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h5 class="mb-3 fw-bold border-bottom pb-2">Personal Information</h5>
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="inputName" value="John Doe" oninput="updatePreview()">
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Job Title</label>
+                            <input type="text" class="form-control" id="inputTitle" value="Software Engineer" oninput="updatePreview()">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="inputEmail" value="john@example.com" oninput="updatePreview()">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="text" class="form-control" id="inputPhone" value="+1 234 567 890" oninput="updatePreview()">
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Location</label>
+                            <input type="text" class="form-control" id="inputLocation" value="New York, USA" oninput="updatePreview()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary & Skills -->
+                <div class="form-section">
+                    <h5 class="mb-3 fw-bold border-bottom pb-2">Summary & Skills</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Professional Summary</label>
+                        <textarea class="form-control" id="inputSummary" rows="3" oninput="updatePreview()">Dedicated software engineer with a passion for building clean, user-centric applications.</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Skills (Comma separated)</label>
+                        <input type="text" class="form-control" id="inputSkills" value="JavaScript, React, Bootstrap, Node.js, Python" oninput="updatePreview()">
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="form-section">
+                    <h5 class="mb-3 fw-bold border-bottom pb-2">Experience (Most Recent)</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Company</label>
+                        <input type="text" class="form-control" id="inputExpCompany" value="Tech Corp" oninput="updatePreview()">
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col">
+                            <label class="form-label">Role</label>
+                            <input type="text" class="form-control" id="inputExpRole" value="Senior Developer" oninput="updatePreview()">
+                        </div>
+                        <div class="col">
+                            <label class="form-label">Year</label>
+                            <input type="text" class="form-control" id="inputExpYear" value="2021 - Present" oninput="updatePreview()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Side (Tailwind/HTML Components) -->
+            <div class="col-lg-7 preview-container">
+                <div class="preview-card bg-white shadow-lg rounded-xl overflow-hidden mb-5" id="printableArea">
+                    <div class="flex flex-col md:flex-row min-h-[842px]">
+                        <!-- Sidebar -->
+                        <aside class="w-full md:w-1/3 bg-slate-800 text-white p-6">
+                            <div class="text-center mb-6">
+                                <div class="w-24 h-24 bg-slate-600 rounded-full mx-auto mb-3 flex items-center justify-center border-2 border-slate-500">
+                                    <span class="text-2xl font-bold" id="previewInitials">JD</span>
+                                </div>
+                                <h1 class="text-xl font-bold uppercase tracking-wide" id="previewName">John Doe</h1>
+                                <p class="text-blue-400 text-sm" id="previewTitle">Software Engineer</p>
+                            </div>
+
+                            <div class="space-y-5">
+                                <section>
+                                    <h2 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Contact</h2>
+                                    <div class="text-xs space-y-2 opacity-90">
+                                        <div class="flex items-center gap-2"><span>📧</span> <span id="previewEmail">john@example.com</span></div>
+                                        <div class="flex items-center gap-2"><span>📞</span> <span id="previewPhone">+1 234 567 890</span></div>
+                                        <div class="flex items-center gap-2"><span>📍</span> <span id="previewLocation">New York, USA</span></div>
+                                    </div>
+                                </section>
+
+                                <section>
+                                    <h2 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Skills</h2>
+                                    <div class="flex flex-wrap" id="previewSkillsContainer">
+                                        <!-- Dynamic Skills -->
+                                    </div>
+                                </section>
+                            </div>
+                        </aside>
+
+                        <!-- Main Content -->
+                        <main class="w-full md:w-2/3 p-8">
+                            <section class="mb-8">
+                                <h2 class="section-title-preview text-md">Professional Summary</h2>
+                                <p class="text-gray-600 text-sm leading-relaxed" id="previewSummary">
+                                    Dedicated software engineer with a passion for building clean, user-centric applications.
+                                </p>
+                            </section>
+
+                            <section class="mb-8">
+                                <h2 class="section-title-preview text-md">Recent Experience</h2>
+                                <div class="relative pl-4 border-l-2 border-gray-100">
+                                    <div class="absolute w-2 h-2 bg-blue-500 rounded-full -left-[5px] top-1.5"></div>
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="font-bold text-gray-800 text-sm" id="previewExpRole">Senior Developer</h3>
+                                        <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded" id="previewExpYear">2021 - Present</span>
+                                    </div>
+                                    <p class="text-xs font-semibold text-gray-500 mb-2" id="previewExpCompany">Tech Corp</p>
+                                    <p class="text-xs text-gray-600">Leading architectural decisions and mentoring junior staff on modern web standards.</p>
+                                </div>
+                            </section>
+
+                            <section>
+                                <h2 class="section-title-preview text-md">Education</h2>
+                                <div class="flex justify-between">
+                                    <div>
+                                        <h3 class="font-bold text-gray-800 text-sm">B.S. Computer Science</h3>
+                                        <p class="text-xs text-gray-500">State University</p>
+                                    </div>
+                                    <span class="text-[10px] text-gray-400 italic">2014 - 2018</span>
+                                </div>
+                            </section>
+                        </main>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Dynamic Updates -->
+    <script>
+        function updatePreview() {
+            // Personal Info
+            const name = document.getElementById('inputName').value;
+            document.getElementById('previewName').innerText = name || "Your Name";
+            document.getElementById('previewTitle').innerText = document.getElementById('inputTitle').value || "Job Title";
+            document.getElementById('previewEmail').innerText = document.getElementById('inputEmail').value;
+            document.getElementById('previewPhone').innerText = document.getElementById('inputPhone').value;
+            document.getElementById('previewLocation').innerText = document.getElementById('inputLocation').value;
+            
+            // Initials
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('previewInitials').innerText = initials || "??";
+
+            // Summary
+            document.getElementById('previewSummary').innerText = document.getElementById('inputSummary').value;
+
+            // Skills
+            const skillsValue = document.getElementById('inputSkills').value;
+            const skillsArr = skillsValue.split(',').map(s => s.trim()).filter(s => s !== "");
+            const skillsContainer = document.getElementById('previewSkillsContainer');
+            skillsContainer.innerHTML = '';
+            skillsArr.forEach(skill => {
+                const span = document.createElement('span');
+                span.className = 'skill-tag';
+                span.innerText = skill;
+                skillsContainer.appendChild(span);
+            });
+
+            // Experience
+            document.getElementById('previewExpRole').innerText = document.getElementById('inputExpRole').value;
+            document.getElementById('previewExpCompany').innerText = document.getElementById('inputExpCompany').value;
+            document.getElementById('previewExpYear').innerText = document.getElementById('inputExpYear').value;
+        }
+
+        // Initialize on load
+        window.onload = updatePreview;
+    </script>
+</body>
+</html>

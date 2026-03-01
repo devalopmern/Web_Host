@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lists & Tables - Digital Theme</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background circles */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.1;
+        }
+
+        body::before {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            top: -100px;
+            right: -100px;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        body::after {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            bottom: -100px;
+            left: -100px;
+            animation: float 15s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(180deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            padding: 3rem;
+            border-radius: 25px;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+
+        header h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        /* Lists Section */
+        .lists-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .list-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .list-box h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .list-box h3::before {
+            content: '🎯';
+            font-size: 1.8rem;
+        }
+
+        /* Bullet List */
+        .bullet-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .bullet-list li {
+            padding: 0.8rem 0;
+            padding-left: 2.5rem;
+            position: relative;
+            color: #34495e;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .bullet-list li:hover {
+            padding-left: 3rem;
+            color: #667eea;
+        }
+
+        .bullet-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Numbered List */
+        .numbered-list {
+            list-style: none;
+            counter-reset: custom-counter;
+            padding-left: 0;
+        }
+
+        .numbered-list li {
+            padding: 0.8rem 0;
+            padding-left: 3rem;
+            position: relative;
+            color: #34495e;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            counter-increment: custom-counter;
+            transition: all 0.3s ease;
+        }
+
+        .numbered-list li:hover {
+            padding-left: 3.5rem;
+            color: #f093fb;
+        }
+
+        .numbered-list li::before {
+            content: counter(custom-counter);
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        /* Nested List */
+        .nested-list {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .nested-list > ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .nested-list > ul > li {
+            padding: 0.8rem 0;
+            padding-left: 2.5rem;
+            position: relative;
+            color: #34495e;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .nested-list > ul > li::before {
+            content: '▶';
+            position: absolute;
+            left: 0.5rem;
+            color: #f5576c;
+            font-size: 1rem;
+        }
+
+        .nested-list ul ul {
+            list-style: none;
+            margin-top: 0.5rem;
+            margin-left: 1.5rem;
+        }
+
+        .nested-list ul ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #555;
+            font-weight: normal;
+        }
+
+        .nested-list ul ul li::before {
+            content: '○';
+            position: absolute;
+            left: 0;
+            color: #fcb69f;
+        }
+
+        /* Tables Section */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        thead th {
+            padding: 1.5rem;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        tbody tr:hover {
+            background: linear-gradient(90deg, #a8edea 0%, #fed6e3 100%);
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        tbody td {
+            padding: 1.2rem 1.5rem;
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        /* Colorful Table */
+        .colorful-table {
+            margin-top: 2rem;
+        }
+
+        .colorful-table thead {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .colorful-table tbody tr:nth-child(1) td:first-child {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            font-weight: 600;
+        }
+
+        .colorful-table tbody tr:nth-child(2) td:first-child {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            font-weight: 600;
+        }
+
+        .colorful-table tbody tr:nth-child(3) td:first-child {
+            background: linear-gradient(135deg, #d299c2, #fef9d7);
+            font-weight: 600;
+        }
+
+        .colorful-table tbody tr:nth-child(4) td:first-child {
+            background: linear-gradient(135deg, #89f7fe, #66a6ff);
+            font-weight: 600;
+            color: white;
+        }
+
+        .colorful-table tbody tr:nth-child(5) td:first-child {
+            background: linear-gradient(135deg, #fddb92, #d1fdff);
+            font-weight: 600;
+        }
+
+        /* Badges in table */
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .badge-success {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        .badge-warning {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+        }
+
+        .badge-info {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+        }
+
+        .badge-danger {
+            background: linear-gradient(135deg, #eb3349, #f45c43);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .lists-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            thead th,
+            tbody td {
+                padding: 0.8rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            margin-top: 3rem;
+            font-size: 1rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📊 Lists & Tables Showcase</h1>
+            <p>Colorful Digital Theme | Modern HTML5 Design</p>
+        </header>
+
+        <!-- Lists Section -->
+        <section class="section">
+            <h2 class="section-title">i) Text with Bullets / Numbers - Using Lists</h2>
+            
+            <div class="lists-container">
+                <!-- Bullet List -->
+                <div class="list-box">
+                    <h3>Top Programming Languages</h3>
+                    <ul class="bullet-list">
+                        <li>Python - Versatile and beginner-friendly</li>
+                        <li>JavaScript - Essential for web development</li>
+                        <li>Java - Enterprise-level applications</li>
+                        <li>C++ - High-performance computing</li>
+                        <li>TypeScript - Typed JavaScript superset</li>
+                        <li>Go - Cloud and systems programming</li>
+                    </ul>
+                </div>
+
+                <!-- Numbered List -->
+                <div class="list-box">
+                    <h3>Steps to Learn Web Development</h3>
+                    <ol class="numbered-list">
+                        <li>Master HTML & CSS fundamentals</li>
+                        <li>Learn JavaScript and DOM manipulation</li>
+                        <li>Understand responsive design principles</li>
+                        <li>Study a frontend framework (React/Vue)</li>
+                        <li>Learn backend development (Node.js/Python)</li>
+                        <li>Practice with real-world projects</li>
+                    </ol>
+                </div>
+
+                <!-- Nested List -->
+                <div class="list-box nested-list">
+                    <h3>Web Technologies Stack</h3>
+                    <ul>
+                        <li>Frontend Development
+                            <ul>
+                                <li>HTML5 - Structure</li>
+                                <li>CSS3 - Styling</li>
+                                <li>JavaScript - Interactivity</li>
+                                <li>React.js - UI Library</li>
+                            </ul>
+                        </li>
+                        <li>Backend Development
+                            <ul>
+                                <li>Node.js - Runtime</li>
+                                <li>Express.js - Framework</li>
+                                <li>MongoDB - Database</li>
+                                <li>REST APIs - Communication</li>
+                            </ul>
+                        </li>
+                        <li>DevOps & Tools
+                            <ul>
+                                <li>Git - Version Control</li>
+                                <li>Docker - Containerization</li>
+                                <li>AWS - Cloud Platform</li>
+                                <li>CI/CD - Automation</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tables Section -->
+        <section class="section">
+            <h2 class="section-title">ii) Table Format Data</h2>
+            
+            <div class="table-container">
+                <h3 style="color: #2c3e50; margin-bottom: 1rem; font-size: 1.3rem;">📱 Top Tech Companies 2026</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Company</th>
+                            <th>Industry</th>
+                            <th>Market Cap</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Apple Inc.</td>
+                            <td>Consumer Electronics</td>
+                            <td>$3.5 Trillion</td>
+                            <td><span class="badge badge-success">Leading</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Microsoft</td>
+                            <td>Software & Cloud</td>
+                            <td>$3.2 Trillion</td>
+                            <td><span class="badge badge-success">Leading</span></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Google (Alphabet)</td>
+                            <td>Internet & AI</td>
+                            <td>$2.1 Trillion</td>
+                            <td><span class="badge badge-info">Growing</span></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Amazon</td>
+                            <td>E-commerce & Cloud</td>
+                            <td>$1.9 Trillion</td>
+                            <td><span class="badge badge-info">Growing</span></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>NVIDIA</td>
+                            <td>AI & Graphics</td>
+                            <td>$1.8 Trillion</td>
+                            <td><span class="badge badge-warning">Rising</span></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Tesla</td>
+                            <td>Electric Vehicles</td>
+                            <td>$850 Billion</td>
+                            <td><span class="badge badge-warning">Rising</span></td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Meta (Facebook)</td>
+                            <td>Social Media</td>
+                            <td>$780 Billion</td>
+                            <td><span class="badge badge-info">Growing</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Colorful Table -->
+            <div class="table-container colorful-table">
+                <h3 style="color: #2c3e50; margin: 2rem 0 1rem 0; font-size: 1.3rem;">🎓 Student Performance Report</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Mathematics</th>
+                            <th>Science</th>
+                            <th>English</th>
+                            <th>Computer Science</th>
+                            <th>Average</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Sarah Johnson</td>
+                            <td>95</td>
+                            <td>92</td>
+                            <td>88</td>
+                            <td>97</td>
+                            <td>93.0</td>
+                            <td><span class="badge badge-success">A+</span></td>
+                        </tr>
+                        <tr>
+                            <td>Michael Chen</td>
+                            <td>88</td>
+                            <td>90</td>
+                            <td>85</td>
+                            <td>92</td>
+                            <td>88.8</td>
+                            <td><span class="badge badge-success">A</span></td>
+                        </tr>
+                        <tr>
+                            <td>Emily Rodriguez</td>
+                            <td>82</td>
+                            <td>85</td>
+                            <td>90</td>
+                            <td>88</td>
+                            <td>86.3</td>
+                            <td><span class="badge badge-info">B+</span></td>
+                        </tr>
+                        <tr>
+                            <td>David Patel</td>
+                            <td>78</td>
+                            <td>80</td>
+                            <td>82</td>
+                            <td>85</td>
+                            <td>81.3</td>
+                            <td><span class="badge badge-info">B</span></td>
+                        </tr>
+                        <tr>
+                            <td>Lisa Anderson</td>
+                            <td>92</td>
+                            <td>94</td>
+                            <td>91</td>
+                            <td>96</td>
+                            <td>93.3</td>
+                            <td><span class="badge badge-success">A+</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Product Comparison Table -->
+            <div class="table-container" style="margin-top: 2rem;">
+                <h3 style="color: #2c3e50; margin-bottom: 1rem; font-size: 1.3rem;">💻 Laptop Specifications Comparison</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Processor</th>
+                            <th>RAM</th>
+                            <th>Storage</th>
+                            <th>Display</th>
+                            <th>Price</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>MacBook Pro M3</td>
+                            <td>Apple M3 Pro</td>
+                            <td>32GB</td>
+                            <td>1TB SSD</td>
+                            <td>14" Retina</td>
+                            <td>$2,499</td>
+                            <td><span class="badge badge-success">⭐ 4.8</span></td>
+                        </tr>
+                        <tr>
+                            <td>Dell XPS 15</td>
+                            <td>Intel i9-13900H</td>
+                            <td>32GB</td>
+                            <td>1TB SSD</td>
+                            <td>15.6" OLED</td>
+                            <td>$2,199</td>
+                            <td><span class="badge badge-success">⭐ 4.6</span></td>
+                        </tr>
+                        <tr>
+                            <td>ThinkPad X1 Carbon</td>
+                            <td>Intel i7-1365U</td>
+                            <td>16GB</td>
+                            <td>512GB SSD</td>
+                            <td>14" FHD</td>
+                            <td>$1,699</td>
+                            <td><span class="badge badge-info">⭐ 4.5</span></td>
+                        </tr>
+                        <tr>
+                            <td>ASUS ROG Zephyrus</td>
+                            <td>AMD Ryzen 9</td>
+                            <td>32GB</td>
+                            <td>2TB SSD</td>
+                            <td>16" QHD</td>
+                            <td>$2,899</td>
+                            <td><span class="badge badge-warning">⭐ 4.7</span></td>
+                        </tr>
+                        <tr>
+                            <td>HP Spectre x360</td>
+                            <td>Intel i7-1355U</td>
+                            <td>16GB</td>
+                            <td>1TB SSD</td>
+                            <td>13.5" 3K</td>
+                            <td>$1,499</td>
+                            <td><span class="badge badge-info">⭐ 4.4</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>✨ Created with HTML5, CSS3, and Colorful Digital Themes ✨</p>
+            <p>© 2026 Lists & Tables Showcase</p>
+        </footer>
+    </div>
+</body>
+</html>
